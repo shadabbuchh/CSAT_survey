@@ -1,0 +1,38 @@
+description: 'The system shall present the multi-step survey as the primary entry
+  so users can begin answering questions immediately.
+
+  When the user navigates to the survey, the system shall display the first step with
+  a clear title, progress indicator, and the first set of questions.
+
+  While the user progresses through steps, the system shall preserve entered answers
+  so the user can move back and forth without losing data.
+
+  When the user submits the final step, the system shall validate required fields
+  and show a submission confirmation with a summary of key answers.
+
+  Where device is tablet or desktop, the system shall adapt layout so controls and
+  text remain readable and tappable.'
+id: '1'
+name: CSAT Multi-Step Survey
+page_name: CSATSurvey
+sub_items:
+- description: When the user views each step, the system shall show a mix of question
+    types (number inputs, free text, dropdowns, sliders) distributed across steps
+    so the total count is at least 30.
+  id: '1.1'
+  name: Thirty-plus mixed-type questions
+- description: While the survey is in progress, the system shall display a progress
+    bar and Next/Back controls that let the user move between steps without losing
+    previously entered answers.
+  id: '1.2'
+  name: Step navigation and progress
+- description: When the user enters responses, the system shall validate inputs (required
+    fields, numeric ranges) and show inline, user-friendly messages for errors or
+    hints.
+  id: '1.3'
+  name: Input validation and helpful messages
+- description: When the user completes the last step and confirms submission, the
+    system shall persist the response set and show a confirmation screen summarizing
+    key answers and a thank-you message.
+  id: '1.4'
+  name: Submission and confirmation

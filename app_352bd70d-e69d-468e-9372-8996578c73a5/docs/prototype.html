@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSAT Multi-Step Survey</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        :root {
+            --color-primary: 217 91% 60%;
+            --color-primary-foreground: 210 40% 98%;
+            --color-secondary: 210 40% 96%;
+            --color-secondary-foreground: 215 28% 17%;
+            --color-background: 210 40% 98%;
+            --color-surface: 0 0% 100%;
+            --color-text: 222 47% 11%;
+            --color-muted-text: 215 20% 65%;
+            --color-border: 214 32% 91%;
+            --color-ring: 217 91% 60%;
+            --radius: 0.5rem;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        body {
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'hsl(var(--color-primary) / <alpha-value>)',
+                        'primary-foreground': 'hsl(var(--color-primary-foreground) / <alpha-value>)',
+                        secondary: 'hsl(var(--color-secondary) / <alpha-value>)',
+                        'secondary-foreground': 'hsl(var(--color-secondary-foreground) / <alpha-value>)',
+                        background: 'hsl(var(--color-background) / <alpha-value>)',
+                        surface: 'hsl(var(--color-surface) / <alpha-value>)',
+                        text: 'hsl(var(--color-text) / <alpha-value>)',
+                        'muted-text': 'hsl(var(--color-muted-text) / <alpha-value>)',
+                        border: 'hsl(var(--color-border) / <alpha-value>)',
+                        ring: 'hsl(var(--color-ring) / <alpha-value>)',
+                    },
+                    borderRadius: {
+                        'lg': 'var(--radius)',
+                        'md': 'calc(var(--radius) - 2px)',
+                        'sm': 'calc(var(--radius) - 4px)',
+                    },
+                    boxShadow: {
+                        'sm': 'var(--shadow-sm)',
+                        'DEFAULT': 'var(--shadow)',
+                        'md': 'var(--shadow-md)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-text">
+    <main class="container mx-auto max-w-screen-lg p-4 sm:p-6 md:p-8">
+        <div class="bg-surface rounded-lg shadow-md p-6 sm:p-8 space-y-8">
+            <!-- Header and Progress -->
+            <div class="space-y-4">
+                <div class="text-center">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-text">Customer Satisfaction Survey</h1>
+                    <p class="text-muted-text mt-1">Thank you for your feedback. It helps us improve.</p>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-muted-text">Step 2 of 8</span>
+                        <span class="text-sm font-medium text-primary">25% Complete</span>
+                    </div>
+                    <div class="w-full bg-secondary rounded-full h-2.5">
+                        <div class="bg-primary h-2.5 rounded-full" style="width: 25%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions -->
+            <div class="space-y-8 divide-y divide-border">
+                <div class="pt-8 first:pt-0">
+                    <fieldset>
+                        <legend class="text-lg font-semibold text-text mb-4">1. How satisfied are you with our product overall?</legend>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="w-12 h-12 rounded-md border border-border bg-surface hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">1</button>
+                            <button type="button" class="w-12 h-12 rounded-md border border-border bg-surface hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">2</button>
+                            <button type="button" class="w-12 h-12 rounded-md border border-border bg-primary text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">3</button>
+                            <button type="button" class="w-12 h-12 rounded-md border border-border bg-surface hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">4</button>
+                            <button type="button" class="w-12 h-12 rounded-md border border-border bg-surface hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">5</button>
+                        </div>
+                         <div class="flex justify-between text-sm text-muted-text mt-2 px-1">
+                            <span>Very Dissatisfied</span>
+                            <span>Very Satisfied</span>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="pt-8">
+                    <label for="feature-usage" class="block text-lg font-semibold text-text mb-4">2. Which feature do you use most often?</label>
+                    <select id="feature-usage" class="w-full p-3 border border-border rounded-md bg-surface focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent">
+                        <option>Dashboard Analytics</option>
+                        <option selected>Report Generation</option>
+                        <option>User Management</option>
+                        <option>API Integration</option>
+                    </select>
+                </div>
+
+                <div class="pt-8">
+                    <label for="feedback" class="block text-lg font-semibold text-text mb-4">3. Do you have any suggestions for improvement?</label>
+                    <textarea id="feedback" rows="5" class="w-full p-3 border border-border rounded-md bg-surface focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Share your thoughts..."></textarea>
+                </div>
+                
+                <div class="pt-8">
+                    <label for="recommend-slider" class="block text-lg font-semibold text-text mb-4">4. How likely are you to recommend our product to a friend or colleague?</label>
+                    <input id="recommend-slider" type="range" min="0" max="10" value="8" class="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary">
+                    <div class="flex justify-between text-sm text-muted-text mt-2">
+                        <span>0 (Not at all likely)</span>
+                        <span>5</span>
+                        <span>10 (Extremely likely)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between items-center pt-8 border-t border-border">
+                <button type="button" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md bg-surface border border-border text-secondary-foreground hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+                    <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                    Back
+                </button>
+                <button type="button" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+                    Next
+                    <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
